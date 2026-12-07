@@ -1,1 +1,412 @@
+⁠ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي الرياضيات – أول متوسط</title>
+<style>
+:root{--bg:#f2f6f3;--grid:#dbe5df;--ink:#14213d;--mute:#5b6b7a;--card:#fff;--line:#c9d6cf;--acc:#0e7c7b;--accInk:#fff;--ok:#1b8a5a;--okBg:#dff3e8;--bad:#c8372d;--badBg:#fbe4e1;--gold:#f2b705;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a24;--grid:#1b2a37;--ink:#e8eef2;--mute:#9fb0bd;--card:#172533;--line:#2c4052;--acc:#3fc1bf;--accInk:#08222a;--ok:#5fd39b;--okBg:#143a2c;--bad:#ff8a80;--badBg:#40201d;--gold:#f6c945}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a24;--grid:#1b2a37;--ink:#e8eef2;--mute:#9fb0bd;--card:#172533;--line:#2c4052;--acc:#3fc1bf;--accInk:#08222a;--ok:#5fd39b;--okBg:#143a2c;--bad:#ff8a80;--badBg:#40201d;--gold:#f6c945}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overflow-x:hidden}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:18px 16px 32px}
+h1{font-size:1.6rem;margin:6px 0 4px;line-height:1.3}
+p{margin:6px 0}
+.mute{color:var(--mute);font-size:.95rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;width:100%;text-align:right;min-height:48px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);border-color:var(--acc);color:var(--accInk);text-align:center;font-weight:700;margin-top:12px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt bdi{font-size:1.15rem}
+.opt.ok{background:var(--okBg);border-color:var(--ok)}
+.opt.bad{background:var(--badBg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.q{font-size:1.2rem;font-weight:700;margin:4px 0}
+.tag{display:inline-block;font-size:.85rem;color:var(--mute);border:1.5px solid var(--line);border-radius:99px;padding:0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 10px}
+.score{font-weight:700}
+.nl{position:relative;height:46px;margin:6px 4px 0;direction:ltr}
+.nl .ln{position:absolute;left:0;right:0;top:14px;height:3px;background:var(--ink);border-radius:2px}
+.nl .t{position:absolute;top:8px;width:2px;height:15px;background:var(--ink);transform:translateX(-1px)}
+.nl .l{position:absolute;top:26px;font-size:.72rem;color:var(--mute);transform:translateX(-50%)}
+.nl .dot{position:absolute;top:5px;width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);transform:translateX(-50%);transition:left .35s}
+.fb{margin-top:12px;padding:10px 12px;border-radius:12px;border:2px solid var(--line)}
+.fb.ok{background:var(--okBg);border-color:var(--ok)}
+.fb.bad{background:var(--badBg);border-color:var(--bad)}
+.big{font-size:3rem;font-weight:800;text-align:center;margin:0;line-height:1.2}
+.stars{text-align:center;font-size:2rem;letter-spacing:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--badBg);border:1.5px solid var(--bad);border-radius:99px;padding:2px 12px;font-size:.9rem}
+.hide{display:none!important}
+.rev{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--card)}
+.rev .w{color:var(--bad)}
+.rev .r{color:var(--ok)}
+h2{font-size:1.05rem;margin:16px 0 0}
+.tiles{display:grid;gap:10px;margin-top:10px}
+.tile{display:flex;align-items:center;gap:12px}
+.tile .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--accInk);font-weight:700;display:flex;align-items:center;justify-content:center}
+.tile small{margin-inline-start:auto;color:var(--mute);white-space:nowrap}
+.grp{border-color:var(--acc)}
+.sub{display:grid;gap:8px;margin-inline-start:16px;padding-inline-start:10px;border-inline-start:3px solid var(--acc)}
+.sub.hide{display:none}
+.back{width:auto;min-height:40px;padding:6px 14px;margin-bottom:6px}
+.big small{white-space:normal}
+#home{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#home h1{font-size:2rem}
+#homeStart{width:auto;min-width:220px;font-size:2.2rem;font-weight:800;text-align:center;padding:14px 56px;margin-top:18px;border-radius:16px}
+#pick{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#pick h2{font-size:1.5rem;margin:0 0 10px}
+#pick{position:relative}
+#pick .back{position:absolute;top:0;right:0;margin:0}
+#pick .tiles{width:100%;max-width:420px;gap:16px}
+#pick .tile{flex-wrap:wrap;justify-content:center;font-size:1.35rem;font-weight:800;min-height:96px;border-radius:16px;border-width:3px;text-align:center}
+#pick .tile small{flex-basis:100%;margin:0;font-size:.95rem;font-weight:400}
+.feat{display:flex;align-items:center;gap:14px;width:100%;background:var(--acc);color:var(--accInk);border:3px solid var(--ink);border-radius:16px;padding:16px;margin:8px 0 12px;text-align:right;box-shadow:0 4px 0 var(--ink)}
+.feat .star{font-size:2.2rem;color:var(--gold);line-height:1}
+.feat b{display:block;font-size:1.3rem}
+.feat small{display:block;opacity:.9}
+.res{margin-inline-start:6px;font-weight:700;font-size:.85rem;border-radius:99px;padding:2px 10px;border:2px solid var(--line);white-space:nowrap}
+.res.g1{background:var(--okBg);border-color:var(--ok);color:var(--ok)}
+.res.g2{border-color:var(--gold);color:var(--ink)}
+.res.g3{background:var(--badBg);border-color:var(--bad);color:var(--bad)}
+.feat .res{margin-inline-start:auto;background:var(--card);color:var(--ink);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.nl .dot{transition:none}.anim,.pop{animation:none}}
+.anim{animation:pg .38s ease-out}
+@keyframes pg{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pop{animation:pop .26s ease-in forwards}
+@keyframes pop{to{transform:scale(1.15);opacity:0}}
+.setbtn{width:auto;min-width:170px;text-align:center;font-size:1.1rem;padding:8px 28px;margin-top:14px;min-height:44px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.sw{width:auto;min-width:120px;text-align:center;font-weight:700}
+html[data-big="1"]{font-size:118%}
+html[data-anim="0"] .anim,html[data-anim="0"] .pop{animation:none}
+html[data-anim="0"] .nl .dot{transition:none}
+html[data-anim="0"] button:active{transform:none}
+button:active{transform:scale(.97)}
+.sndbtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;z-index:5;text-align:center;font-size:1.2rem}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+<h1>تحدي الرياضيات</h1>
+<p class="mute">أول متوسط</p>
+<button class="go" id="homeStart">ابدأ</button>
+<button class="setbtn" id="goSet">⚙ الإعدادات</button>
+</section>
 
+<section id="settings" class="hide">
+<button class="back" id="setBack">→ رجوع</button>
+<h2>الإعدادات</h2>
+<div class="card">
+<div class="row"><span>الصوت</span><button class="sw" id="swSound"></button></div>
+<div class="row"><span>الحركات</span><button class="sw" id="swAnim"></button></div>
+<div class="row"><span>حجم الخط</span><button class="sw" id="swFont"></button></div>
+<div class="row"><span>المظهر</span><button class="sw" id="swTheme"></button></div>
+<div class="row"><span>نتائجي المحفوظة</span><button class="sw" id="swClear">مسح</button></div>
+</div>
+</section>
+
+<section id="pick" class="hide">
+<button class="back" id="pickBack">→ رجوع</button>
+<h2>أي فصل تريد؟</h2>
+<div class="tiles">
+<button class="tile" id="goCh1"><span class="n">1</span>الفصل الأول<small>حل المسألة والجبر</small></button>
+<button class="tile" id="goCh2"><span class="n">2</span>الفصل الثاني<small>الأعداد الصحيحة</small></button>
+</div>
+</section>
+
+<section id="start" class="hide">
+<button class="back" id="back">→ اختيار الفصل</button>
+<button class="feat" id="compBtn"><span class="star">★</span><span><b>الأسئلة الشاملة</b><small>20 سؤالًا تغطي كل دروس الفصل</small></span><span class="res hide" id="compRes"></span></button>
+<div class="card" id="cardBox">
+<p>أو اختر درسًا من القائمة أدناه للتدرّب عليه.</p>
+<p class="mute">تُحسب درجتك من ١٠٠ وتحصل على تقدير في النهاية.</p>
+</div>
+<h2 id="chTitle"></h2>
+<div class="tiles" id="tiles"></div>
+<div class="tiles hide" id="tiles1"></div>
+</section>
+
+<section id="game" class="hide">
+<div class="top"><span class="tag" id="lesson"></span><span class="score" id="score"></span></div>
+<div class="nl" id="nl" aria-hidden="true"></div>
+<div class="card">
+<p class="mute" id="count"></p>
+<p class="q" id="qtext"></p>
+<div class="opts" id="opts"></div>
+<div class="fb hide" id="fb" role="status"></div>
+<button class="go hide" id="next">السؤال التالي</button>
+</div>
+</section>
+
+<section id="end" class="hide">
+<div class="card">
+<div class="stars" id="stars"></div>
+<p class="big" id="final"></p>
+<p class="mute" style="text-align:center" id="msg"></p>
+<div id="weak"></div>
+<div id="review"></div>
+<button class="go hide" id="retry">أعد المحاولة على أسئلة الضعف فقط</button>
+<button class="go" id="again">العودة لقائمة الدروس</button>
+</div>
+</section>
+</main>
+<script>
+var BANK=[
+['القيمة المطلقة','ما قيمة ~|−7|~ ؟',['7','−7','0','14'],'القيمة المطلقة هي بُعد العدد عن الصفر، فهي دائمًا موجبة.'],
+['القيمة المطلقة','غوّاص نزل ~12~ مترًا تحت سطح البحر، فأي عدد صحيح يمثل موقعه؟',['−12','12','0','−1'],'ما تحت سطح البحر يُمثَّل بعدد سالب.'],
+['القيمة المطلقة','أي الأعداد التالية قيمته المطلقة تساوي ~9~ ؟',['−9','−3','90','−90'],'|−9| = 9.'],
+['المقارنة والترتيب','أي العبارات التالية صحيحة؟',['−5 &lt; −2','−5 &gt; −2','−5 = −2','5 &lt; −2'],'على خط الأعداد، العدد الأبعد يسارًا هو الأصغر.'],
+['المقارنة والترتيب','رتّب تصاعديًا: ~3, −1, −4, 0~',['−4, −1, 0, 3','3, 0, −1, −4','−1, −4, 0, 3','0, −1, 3, −4'],'الترتيب التصاعدي يكون من الأصغر إلى الأكبر.'],
+['المقارنة والترتيب','أكبر الأعداد التالية: ~−8, −1, −15, −3~',['−1','−8','−15','−3'],'بين الأعداد السالبة، الأقرب إلى الصفر هو الأكبر.'],
+['المستوى الإحداثي','في أي ربع تقع النقطة ~(3, −2)~ ؟',['الرابع','الأول','الثاني','الثالث'],'الإحداثي السيني موجب والصادي سالب، فالنقطة في الربع الرابع.'],
+['المستوى الإحداثي','في أي ربع تقع النقطة ~(−4, 5)~ ؟',['الثاني','الأول','الثالث','الرابع'],'السيني سالب والصادي موجب، فالنقطة في الربع الثاني.'],
+['المستوى الإحداثي','إحداثيات نقطة الأصل هي:',['(0, 0)','(1, 1)','(0, 1)','(1, 0)'],'نقطة الأصل هي تقاطع المحورين.'],
+['استكشاف الجمع','ما ناتج ~−3 + 3~ ؟',['0','−6','6','3'],'العددان المتقابلان مجموعهما صفر.'],
+['الجمع','ما ناتج ~−8 + 5~ ؟',['−3','3','−13','13'],'إشارتان مختلفتان: اطرح القيمتين المطلقتين (8 − 5 = 3) وخذ إشارة العدد الأكبر قيمة مطلقة، وهي سالبة.'],
+['الجمع','ما ناتج ~−6 + (−4)~ ؟',['−10','−2','10','2'],'إشارتان متشابهتان: اجمع القيمتين المطلقتين وأبقِ الإشارة.'],
+['الجمع','ما ناتج ~9 + (−12)~ ؟',['−3','3','−21','21'],'12 أكبر من 9 بالقيمة المطلقة وإشارته سالبة، فالناتج ~−3~.'],
+['الطرح','ما ناتج ~5 − 8~ ؟',['−3','3','13','−13'],'5 − 8 = 5 + (−8) = −3.'],
+['الطرح','ما ناتج ~3 − (−7)~ ؟',['10','−4','−10','4'],'طرح عدد سالب يساوي جمع نظيره: 3 + 7 = 10.'],
+['الطرح','ما ناتج ~−4 − 6~ ؟',['−10','−2','10','2'],'−4 − 6 = −4 + (−6) = −10.'],
+['الطرح','ما ناتج ~−2 − (−9)~ ؟',['7','−11','11','−7'],'−2 − (−9) = −2 + 9 = 7.'],
+['الضرب','ما ناتج ~(−6) × 4~ ؟',['−24','24','−10','10'],'سالب × موجب = سالب.'],
+['الضرب','ما ناتج ~(−5) × (−3)~ ؟',['15','−15','−8','8'],'سالب × سالب = موجب.'],
+['الضرب','حاصل ضرب ثلاثة أعداد صحيحة سالبة يكون:',['سالبًا','موجبًا','صفرًا','لا يمكن تحديده'],'كل زوج من السوالب يعطي موجبًا، ويبقى عدد سالب واحد، فالناتج سالب.'],
+['البحث عن نمط','ما العدد التالي في النمط ~5, 2, −1, −4~ ؟',['−7','−6','−8','−5'],'كل حد ينقص عن السابق بمقدار 3.'],
+['البحث عن نمط','ما العدد التالي في النمط ~2, −4, 8, −16~ ؟',['32','−32','−8','24'],'كل حد يساوي السابق مضروبًا في −2.'],
+['القسمة','ما ناتج ~(−24) ÷ 6~ ؟',['−4','4','−18','18'],'سالب ÷ موجب = سالب.'],
+['القسمة','ما ناتج ~(−35) ÷ (−5)~ ؟',['7','−7','40','−40'],'سالب ÷ سالب = موجب.'],
+['القسمة','ما ناتج ~18 ÷ (−3)~ ؟',['−6','6','−15','15'],'موجب ÷ سالب = سالب.'],
+['استكشاف الجمع','في نموذج الأقراص، القرص الأصفر يمثل ~+1~ والأحمر يمثل ~−1~. ما مجموع ٣ أقراص صفراء و٣ أقراص حمراء؟',['0','6','−6','3'],'كل قرص أصفر مع قرص أحمر يكوّنان زوجًا صفريًا، فالمجموع 0.'],
+['استكشاف الجمع','على خط الأعداد، تبدأ من ~2~ وتتحرك ٥ وحدات نحو اليسار. إلى أي عدد تصل؟',['−3','7','3','−7'],'التحرك يسارًا يعني جمع عدد سالب: 2 + (−5) = −3.'],
+['استكشاف الجمع','لتمثيل ~−2 + (−3)~ بالأقراص، كم قرصًا أحمر نحتاج في المجموع؟',['5','1','6','−5'],'نجمع 2 + 3 = 5 أقراص حمراء، فالناتج −5.'],
+['الجمع','ما ناتج ~−15 + 20~ ؟',['5','−5','35','−35'],'إشارتان مختلفتان: 20 − 15 = 5، وإشارة العدد الأكبر قيمة مطلقة موجبة.'],
+['استكشاف الطرح','يمكن كتابة ~5 − 3~ على صورة جمع بالشكل:',['5 + (−3)','5 + 3','−5 + 3','−5 + (−3)'],'طرح عدد يساوي جمع معكوسه الجمعي.'],
+['استكشاف الطرح','لحساب ~2 − 5~ بالأقراص، كم زوجًا صفريًا نضيف لنتمكن من إزالة ٥ أقراص صفراء؟',['3','2','5','7'],'عندنا قرصان أصفران ونحتاج ٥، فنضيف ٣ أزواج صفرية.'],
+['استكشاف الطرح','على خط الأعداد، طرح عدد موجب يعني التحرك نحو:',['اليسار','اليمين','الأعلى','لا نتحرك'],'طرح عدد موجب يعني الرجوع نحو اليسار، أي نحو الأعداد الأصغر.'],
+['البحث عن نمط','ما العدد التالي في النمط ~−10, −7, −4, −1~ ؟',['2','0','−2','1'],'كل حد يزيد عن السابق بمقدار 3.'],
+['البحث عن نمط','ما القاعدة التي تصف النمط ~3, 6, 12, 24~ ؟',['الضرب في 2','إضافة 3','الضرب في 3','إضافة 6'],'كل حد يساوي السابق مضروبًا في 2.']
+];
+var N=10,$=function(i){return document.getElementById(i)};
+var rnd=[],idx=0,score=0,streak=0,missed=[],wrong=[],locked=false,right=0;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var AC=null,SOUND=true;
+function snd(t){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var sq={click:[[660,.06,'square',.05]],ok:[[660,.09,'sine',.12],[880,.14,'sine',.12]],bad:[[220,.22,'sawtooth',.08]],end:[[523,.12,'sine',.12],[659,.12,'sine',.12],[784,.22,'sine',.12]]}[t],at=AC.currentTime;sq.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type=n[2];o.frequency.value=n[0];g.gain.setValueAtTime(n[3],at);g.gain.exponentialRampToValueAtTime(.0001,at+n[1]);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+n[1]);at+=n[1]*.9})}catch(e){}}
+if(document.addEventListener)document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&!b.classList.contains('opt')&&b.id!=='snd')snd('click')},true);
+var curKey=null,BADGES=[],MEM={};
+function gradeOf(d){return d>=90?['ممتاز','g1']:d>=80?['جيد جدًا','g1']:d>=70?['جيد','g2']:d>=60?['مقبول','g2']:['ضعيف','g3']}
+function loadR(){try{return JSON.parse(localStorage.getItem('mq_res')||'{}')}catch(e){return {}}}
+function saveR(k,d){MEM[k]=d;try{var r=loadR();r[k]=d;localStorage.setItem('mq_res',JSON.stringify(r))}catch(e){}}
+function getR(k){var v=MEM[k];if(v===undefined){v=loadR()[k]}return v}
+function paint(el,k){var d=getR(k);if(d===undefined){el.textContent='';el.className='res hide';return}var g=gradeOf(d);el.textContent=g[0]+' · '+d;el.className='res '+g[1]}
+function refreshRes(){BADGES.forEach(function(b){paint(b[0],b[1])});var cr=$('compRes');if(cr)paint(cr,'comp'+curCh)}
+function mkRes(k){var e=document.createElement('span');BADGES.push([e,k]);paint(e,k);return e}
+function mix(pl,n){var a=shuffle(pl.map(function(p){return shuffle(p)})),o=[];for(var r=0;o.length<n;r++){var added=0;a.forEach(function(p){if(o.length<n&&p[r]){o.push(p[r]);added++}});if(!added)break}return shuffle(o)}
+function fresh(gl,sl,n){var pl=gl.map(function(g,i){var P=(sl[i]||[]).slice(),seen={},t=0,m=P.length+Math.max(6,n);P.forEach(function(q){seen[q[1]]=1});while(P.length<m&&t++<300){var q=pk(g)();if(!seen[q[1]]){seen[q[1]]=1;P.push(q)}}return P});return mix(pl,n)}
+function sg(x){x=x.replace(/(^|[^A-Za-z])([xy])(?![A-Za-z])/g,function(m,p,c){return p+'<bdi dir="ltr">'+(c==='x'?'س':'ص')+'</bdi>'});return x}
+function fmt(s){return sg(s).replace(/~([^~]+)~/g,'<bdi dir="rtl">$1</bdi>')}
+function optHtml(o){var ar=/[\u0621-\u064A]/.test(o);o=sg(o);return ar?o:'<bdi dir="rtl">'+o+'</bdi>'}
+function optHtmlOld(o){return /[\u0621-\u064A]/.test(o)?o:'<bdi dir="ltr">'+o+'</bdi>'}
+function show(id){['home','pick','start','game','end','settings'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});var el=$(id);el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim')}
+function buildLine(){var h='<div class="ln"></div>';for(var i=0;i<=10;i++){var p=i*10;h+='<div class="t" style="left:'+p+'%"></div><div class="l" style="left:'+p+'%">'+(i<5?(5-i)+'−':i-5)+'</div>'}h+='<div class="dot" id="dot"></div>';$('nl').innerHTML=h}
+function start(list,key){curKey=key||null;rnd=list||shuffle(ALL).slice(0,10);N=rnd.length;idx=0;score=0;streak=0;right=0;missed=[];wrong=[];buildLine();show('game');render()}
+function render(){
+ locked=false;var q=rnd[idx];
+ $('lesson').textContent=q[0];$('score').textContent='الإجابات الصحيحة: '+right;
+ $('count').textContent='السؤال '+(idx+1)+' من '+N;
+ $('qtext').innerHTML=fmt(q[1]);
+ $('dot').style.left=(idx*100/N)+'%';
+ var correct=q[2][0],o=shuffle(q[2]),box=$('opts');box.innerHTML='';
+ o.forEach(function(t){var b=document.createElement('button');b.className='opt';b.innerHTML=optHtml(t);b.onclick=function(){pick(b,t,correct)};box.appendChild(b)});
+ $('fb').className='fb hide';$('next').classList.add('hide');
+ $('next').textContent=idx===N-1?'عرض النتيجة':'السؤال التالي';
+}
+function pick(btn,t,correct){
+ if(locked)return;locked=true;var q=rnd[idx],ok=t===correct,add=0;
+ if(ok){streak++;right++;add=10+(streak>=3?5:0);score+=add}else{streak=0;wrong.push({q:q,chosen:t});if(missed.indexOf(q[0])<0)missed.push(q[0])}
+ var all=document.querySelectorAll('.opt');
+ all.forEach(function(b){b.disabled=true;if(b.textContent===correct||b.innerHTML===optHtml(correct))b.classList.add('ok')});
+ if(!ok)btn.classList.add('bad');
+ snd(ok?'ok':'bad');var fb=$('fb');fb.className='fb '+(ok?'ok':'bad');
+ fb.innerHTML='<b>'+(ok?'أحسنت! إجابة صحيحة':'إجابة غير صحيحة')+'</b><br>'+fmt(q[3]);
+ $('score').textContent='الإجابات الصحيحة: '+right;
+ $('next').classList.remove('hide');$('next').focus();
+}
+function next(){idx++;if(idx>=N){finish()}else{render()}}
+function finish(){
+ show('end');snd('end');var pct=right/N,d=Math.round(pct*100),g=d>=90?['ممتاز']:d>=80?['جيد جدًا']:d>=70?['جيد']:d>=60?['مقبول']:['ضعيف'];if(curKey){saveR(curKey,d);refreshRes()}
+ $('stars').textContent=g[0];$('stars').style.letterSpacing='0';$('stars').style.fontWeight='800';
+ $('final').textContent=d+' / 100';
+ $('msg').textContent='إجاباتك الصحيحة: '+right+' من '+N+'.'+(missed.length?' بقي لك مراجعة بسيطة في الدروس التالية:':'');
+ $('weak').innerHTML=missed.length?'<div class="chips">'+missed.map(function(m){return '<span class="chip">'+m+'</span>'}).join('')+'</div>':'';
+ var rv='';if(wrong.length){rv='<h2>نقاط الضعف والحل</h2>'+wrong.map(function(w){return '<div class="rev"><b>'+fmt(w.q[1])+'</b><br><span class="w">إجابتك: '+optHtml(w.chosen)+'</span><br><span class="r">الإجابة الصحيحة: '+optHtml(w.q[2][0])+'</span><br>الحل: '+fmt(w.q[3])+'</div>'}).join('')}
+ $('review').innerHTML=rv;$('retry').classList.toggle('hide',!wrong.length);
+}
+var ri=function(a,b){return a+Math.floor(Math.random()*(b-a+1))},pk=function(a){return a[ri(0,a.length-1)]},nz=function(a,b){var x=0;while(!x)x=ri(a,b);return x},ab=Math.abs;
+var s=function(n){return n<0?'−'+(-n):''+n},pr=function(n){return n<0?'('+s(n)+')':s(n)},f=function(x){return typeof x==='number'?s(x):String(x)},LS=function(a){return a.map(s).join(', ')};
+function mk(k,q,c,w,e){var n=typeof c==='number'?c:null,cs=f(c),o=[];w.forEach(function(x){x=f(x);if(x!==cs&&o.indexOf(x)<0)o.push(x)});for(var i=1;o.length<3&&n!==null;i++){var x=s(n+i*(i%2?1:-1));if(x!==cs&&o.indexOf(x)<0)o.push(x)}return [k,q,[cs].concat(o.slice(0,3)),e]}
+function rl(){var a=[];while(a.length<4){var x=ri(-20,20);if(a.indexOf(x)<0)a.push(x)}return a}
+function ar(){var s0=ri(-15,15),d=nz(-9,9);return [s0,d,[0,1,2,3].map(function(i){return s0+i*d})]}
+var K=['القيمة المطلقة','المقارنة والترتيب','المستوى الإحداثي','استكشاف الجمع','الجمع','استكشاف الطرح','الطرح','الضرب','البحث عن نمط','القسمة'],QN=['الأول','الثاني','الثالث','الرابع'],GEN={};
+function quad(x,y){return x>0?(y>0?0:3):(y>0?1:2)}
+GEN[K[0]]=[
+function(){var n=nz(-30,30);return mk(K[0],'ما قيمة ~|'+s(n)+'|~ ؟',ab(n),[-ab(n),n,ab(n)+1,ab(n)+2],'القيمة المطلقة هي بُعد العدد عن الصفر، فهي موجبة دائمًا.')},
+function(){var k=ri(2,25);return mk(K[0],'أي الأعداد التالية قيمته المطلقة تساوي ~'+k+'~ ؟',-k,[k+1,-(k+2),k+3],'~|'+s(-k)+'| = '+k+'~')},
+function(){var m=ri(2,40),t=pk([['غوّاص نزل ~'+m+'~ مترًا تحت سطح البحر',-m],['تسديد دين مقداره ~'+m+'~ ريالًا',-m],['ربح مقداره ~'+m+'~ ريالًا',m],['درجة حرارة ~'+m+'~ تحت الصفر',-m],['صعود ~'+m+'~ طابقًا',m]]);return mk(K[0],'أي عدد صحيح يمثل: '+t[0]+' ؟',t[1],[-t[1],0,t[1]+1],'ما كان زيادة أو فوق الصفر فهو موجب، وما كان نقصًا أو تحت الصفر فهو سالب.')},
+function(){var a=nz(-20,20),b=nz(-20,20);return mk(K[0],'ما قيمة ~|'+s(a)+'| + |'+s(b)+'|~ ؟',ab(a)+ab(b),[a+b,ab(a)-ab(b),-(ab(a)+ab(b))],'نجد كل قيمة مطلقة أولًا ثم نجمع.')},
+function(){var a=nz(-25,25),b=nz(-25,25);while(ab(a)===ab(b))b=nz(-25,25);var c=ab(a)>ab(b)?a:b,o=c===a?b:a;return mk(K[0],'أيّ العددين قيمته المطلقة أكبر: ~'+s(a)+'~ أم ~'+s(b)+'~ ؟',c,[o,'متساويتان','لا يمكن تحديد ذلك'],'نقارن بُعد كل عدد عن الصفر.')},
+function(){var n=ri(2,20);return mk(K[0],'ما قيمة ~−|'+s(-n)+'|~ ؟',-n,[n,0,n+1],'نجد القيمة المطلقة أولًا (~'+n+'~) ثم نضع الإشارة السالبة.')}];
+GEN[K[1]]=[
+function(){var a=ri(-20,20),b=ri(-20,20);while(a===b)b=ri(-20,20);var lo=Math.min(a,b),hi=Math.max(a,b);return mk(K[1],'أي العبارات التالية صحيحة؟',s(lo)+' &lt; '+s(hi),[s(lo)+' &gt; '+s(hi),s(lo)+' = '+s(hi),s(hi)+' &lt; '+s(lo)],'العدد الأبعد نحو اليسار على خط الأعداد هو الأصغر.')},
+function(){var a=rl();return mk(K[1],'ما أكبر الأعداد التالية: ~'+LS(a)+'~ ؟',Math.max.apply(null,a),a,'الأبعد نحو اليمين على خط الأعداد هو الأكبر.')},
+function(){var a=rl();return mk(K[1],'ما أصغر الأعداد التالية: ~'+LS(a)+'~ ؟',Math.min.apply(null,a),a,'الأبعد نحو اليسار على خط الأعداد هو الأصغر.')},
+function(){var a=rl(),b=a.slice().sort(function(x,y){return x-y});return mk(K[1],'رتّب الأعداد تصاعديًا: ~'+LS(a)+'~',LS(b),[LS(b.slice().reverse()),LS([b[1],b[0],b[2],b[3]]),LS([b[0],b[1],b[3],b[2]])],'الترتيب التصاعدي من الأصغر إلى الأكبر.')},
+function(){var a=rl(),b=a.slice().sort(function(x,y){return y-x});return mk(K[1],'رتّب الأعداد تنازليًا: ~'+LS(a)+'~',LS(b),[LS(b.slice().reverse()),LS([b[1],b[0],b[2],b[3]]),LS([b[0],b[1],b[3],b[2]])],'الترتيب التنازلي من الأكبر إلى الأصغر.')},
+function(){var a=ri(-15,15);return mk(K[1],'أي عدد صحيح يقع بين ~'+s(a)+'~ و ~'+s(a+3)+'~ ؟',a+1,[a,a+3,a-1],'العدد المطلوب يقع بين الطرفين على خط الأعداد.')}];
+GEN[K[2]]=[
+function(){var x=nz(-9,9),y=nz(-9,9),q=quad(x,y);return mk(K[2],'في أي ربع تقع النقطة ~('+s(x)+', '+s(y)+')~ ؟',QN[q],QN.filter(function(z,i){return i!==q}),'الإحداثي السيني '+(x>0?'موجب':'سالب')+' والصادي '+(y>0?'موجب':'سالب')+'، فالنقطة في الربع '+QN[q]+'.')},
+function(){var q=ri(0,3),S=['(+, +)','(−, +)','(−, −)','(+, −)'];return mk(K[2],'ما إشارتا الإحداثيين (السيني، الصادي) لنقطة تقع في الربع '+QN[q]+' ؟',S[q],S.filter(function(z,i){return i!==q}),'الأول: (+, +) والثاني: (−, +) والثالث: (−, −) والرابع: (+, −).')},
+function(){var v=nz(-9,9),h=ri(0,1);return mk(K[2],'على أي محور تقع النقطة ~('+(h?s(v)+', 0':'0, '+s(v))+')~ ؟',h?'محور السينات':'محور الصادات',[h?'محور الصادات':'محور السينات','نقطة الأصل','الربع الأول'],'إذا كان الإحداثي الصادي صفرًا فالنقطة على محور السينات، وإذا كان السيني صفرًا فهي على محور الصادات.')},
+function(){var x=nz(-8,8),y=nz(-8,8),n=ri(1,6),d=pk([['اليمين',1,0],['اليسار',-1,0],['الأعلى',0,1],['الأسفل',0,-1]]),P=function(a,b){return '('+s(a)+', '+s(b)+')'};return mk(K[2],'تحرّكت النقطة ~'+P(x,y)+'~ مسافة '+n+' وحدات نحو '+d[0]+'. ما إحداثيات موضعها الجديد؟',P(x+d[1]*n,y+d[2]*n),[P(x-d[1]*n,y-d[2]*n),P(x+d[2]*n,y+d[1]*n),P(x-d[2]*n,y-d[1]*n)],'الحركة الأفقية تغيّر الإحداثي السيني، والرأسية تغيّر الإحداثي الصادي.')},
+function(){var x=nz(-9,9),y=nz(-9,9),t=ri(0,1);return mk(K[2],'ما الإحداثي '+(t?'الصادي':'السيني')+' للنقطة ~('+s(x)+', '+s(y)+')~ ؟',t?y:x,[t?x:y,-(t?y:x),x+y,x-y],'الإحداثي السيني يُكتب أولًا والصادي ثانيًا.')}];
+GEN[K[3]]=[
+function(){var a=ri(2,9),b=ri(2,9);return mk(K[3],'في نموذج الأقراص، الأصفر يمثل ~+1~ والأحمر يمثل ~−1~. ما مجموع '+a+' أقراص صفراء و'+b+' أقراص حمراء؟',a-b,[a+b,b-a,-(a+b),a*b],'كل قرص أصفر مع قرص أحمر يكوّنان زوجًا صفريًا، والمتبقي هو الناتج.')},
+function(){var a=nz(-9,9),b=ri(2,9),r=ri(0,1);return mk(K[3],'على خط الأعداد، تبدأ من ~'+s(a)+'~ وتتحرك '+b+' وحدات نحو '+(r?'اليمين':'اليسار')+'. إلى أي عدد تصل؟',r?a+b:a-b,[r?a-b:a+b,-a,a],'الحركة يمينًا تعني جمع عدد موجب، ويسارًا تعني جمع عدد سالب.')},
+function(){var a=ri(2,9),b=ri(2,9);return mk(K[3],'لتمثيل ~'+s(-a)+' + '+pr(-b)+'~ بالأقراص، كم قرصًا أحمر نحتاج في المجموع؟',a+b,[a-b,a,b],'نجمع الأقراص الحمراء: ~'+a+' + '+b+' = '+(a+b)+'~')},
+function(){var a=ri(2,30);return mk(K[3],'ما ناتج ~'+s(-a)+' + '+a+'~ ؟',0,[-2*a,2*a,a],'العددان المتقابلان مجموعهما صفر (زوج صفري).')},
+function(){var a=ri(2,9),b=ri(2,9);while(a===b)b=ri(2,9);return mk(K[3],'عندنا '+a+' أقراص صفراء و'+b+' أقراص حمراء. كم زوجًا صفريًا يمكن تكوينه؟',Math.min(a,b),[Math.max(a,b),a+b,ab(a-b)],'عدد الأزواج الصفرية يساوي الأقل من العددين.')}];
+GEN[K[4]]=[
+function(){var a=nz(-20,20),b=nz(-20,20);return mk(K[4],'ما ناتج ~'+s(a)+' + '+pr(b)+'~ ؟',a+b,[-(a+b),ab(a)+ab(b),a-b,b-a],'متشابهتا الإشارة: نجمع القيمتين المطلقتين ونبقي الإشارة. مختلفتاها: نطرح القيمتين المطلقتين ونأخذ إشارة الأكبر.')},
+function(){var a=ri(-30,30),b=nz(-15,15);return mk(K[4],'كانت درجة الحرارة ~'+s(a)+'~ ثم تغيّرت بمقدار ~'+s(b)+'~ درجات. ما درجة الحرارة الجديدة؟',a+b,[a-b,-(a+b),b-a],'نجمع التغيّر إلى درجة الحرارة الأصلية.')},
+function(){var a=ri(2,20),b=ri(2,20);return mk(K[4],'ما ناتج ~'+s(-a)+' + '+pr(-b)+'~ ؟',-(a+b),[a+b,a-b,b-a],'متشابهتا الإشارة: نجمع القيمتين المطلقتين ونبقي الإشارة السالبة.')},
+function(){var a=nz(-12,12),b=nz(-12,12),c=nz(-12,12);return mk(K[4],'ما ناتج ~'+s(a)+' + '+pr(b)+' + '+pr(c)+'~ ؟',a+b+c,[-(a+b+c),a+b-c,a-b+c],'نجمع العددين الأولين ثم نضيف الثالث.')},
+function(){var a=nz(-15,15),b=nz(-15,15);return mk(K[4],'ما العدد الذي يجعل ~'+s(a)+' + □ = '+s(b)+'~ صحيحة؟',b-a,[a+b,a-b,a-b+1],'~□ = '+s(b)+' − '+pr(a)+' = '+s(b-a)+'~')},
+function(){var a=nz(-30,30);return mk(K[4],'ما العدد الذي مجموعه مع ~'+s(a)+'~ يساوي صفرًا؟',-a,[a,0,-a+1,-a-1],'العددان المتقابلان مجموعهما صفر.')}];
+GEN[K[5]]=[
+function(){var a=nz(-9,9),b=ri(2,9);return mk(K[5],'يمكن كتابة ~'+s(a)+' − '+b+'~ على صورة جمع بالشكل:',s(a)+' + '+pr(-b),[s(a)+' + '+b,s(-a)+' + '+b,s(-a)+' + '+pr(-b)],'طرح عدد يساوي جمع معكوسه الجمعي.')},
+function(){var b=ri(2,9);return mk(K[5],'عند طرح العدد السالب ~'+s(-b)+'~ فإننا:','نجمع العدد الموجب '+b,['نطرح العدد '+b,'نقسم على '+b,'نضرب في '+b],'طرح عدد سالب يساوي جمع العدد المقابل له (الموجب).')},
+function(){var a=ri(1,6),b=a+ri(1,6);return mk(K[5],'لحساب ~'+a+' − '+b+'~ بالأقراص، كم زوجًا صفريًا نضيف لنتمكن من إزالة '+b+' أقراص صفراء؟',b-a,[a+b,a,b],'عندنا '+a+' أقراص صفراء ونحتاج '+b+'، فنضيف '+(b-a)+' من الأزواج الصفرية.')},
+function(){var n=ri(2,30),p=ri(0,1);return mk(K[5],'على خط الأعداد، طرح العدد '+(p?'الموجب':'السالب')+' ~'+s(p?n:-n)+'~ يعني التحرك نحو:',p?'اليسار':'اليمين',[p?'اليمين':'اليسار','الأعلى','لا نتحرك'],'طرح عدد موجب يعني التحرك يسارًا، وطرح عدد سالب يعني التحرك يمينًا.')},
+function(){var a=nz(-9,9),b=nz(-9,9);return mk(K[5],'ما ناتج ~'+s(a)+' − '+pr(b)+'~ ؟',a-b,[a+b,b-a,-(a+b)],'نحوّل الطرح إلى جمع: ~'+s(a)+' + '+pr(-b)+' = '+s(a-b)+'~')},
+function(){var a=nz(-9,9),b=ri(2,9);return mk(K[5],'أي العبارات التالية تساوي ~'+s(a)+' − '+pr(-b)+'~ ؟',s(a)+' + '+b,[s(a)+' + '+pr(-b),s(-a)+' + '+b,s(-a)+' + '+pr(-b)],'طرح عدد سالب يساوي جمع العدد المقابل له (الموجب).')}];
+GEN[K[6]]=[
+function(){var a=nz(-20,20),b=nz(-20,20);return mk(K[6],'ما ناتج ~'+s(a)+' − '+pr(b)+'~ ؟',a-b,[b-a,a+b,-(a+b),ab(a)-ab(b)],'نحوّل الطرح إلى جمع: ~'+s(a)+' + '+pr(-b)+'~')},
+function(){var a=nz(-20,20),b=ri(2,20);return mk(K[6],'ما ناتج ~'+s(a)+' − '+pr(-b)+'~ ؟',a+b,[a-b,-a-b,b-a],'طرح عدد سالب يساوي جمع العدد الموجب المقابل له.')},
+function(){var a=ri(-15,25),b=ri(2,20);return mk(K[6],'كانت درجة الحرارة ~'+s(a)+'~ ثم انخفضت '+b+' درجات. ما درجة الحرارة الآن؟',a-b,[a+b,b-a,-(a-b)],'الانخفاض يعني طرح مقدار الانخفاض.')},
+function(){var a=ri(5,30),b=ri(-30,-1);return mk(K[6],'قمة جبل ارتفاعها ~'+a+'~ مترًا وقاع وادٍ عند ~'+s(b)+'~ مترًا. ما الفرق بين الارتفاعين؟',a-b,[a+b,b-a,ab(a)-ab(b)],'الفرق: ~'+a+' − '+pr(b)+' = '+(a-b)+'~')},
+function(){var a=nz(-12,12),b=nz(-12,12),c=nz(-12,12);return mk(K[6],'ما ناتج ~'+s(a)+' − '+pr(b)+' − '+pr(c)+'~ ؟',a-b-c,[a+b+c,a-b+c,a+b-c],'نطرح بالتتابع من اليسار إلى اليمين.')},
+function(){var a=nz(-15,15);return mk(K[6],'ما ناتج ~'+s(a)+' − '+pr(a)+'~ ؟',0,[a,-a,2*a],'طرح العدد من نفسه يعطي صفرًا.')}];
+GEN[K[7]]=[
+function(){var a=nz(-12,12),b=nz(-12,12);return mk(K[7],'ما ناتج ~'+pr(a)+' × '+pr(b)+'~ ؟',a*b,[-(a*b),a+b,a-b,ab(a*b)+1],'متشابهتا الإشارة ناتجهما موجب، ومختلفتاها ناتجهما سالب.')},
+function(){var a=nz(-9,9),b=nz(-9,9),c=nz(-9,9),v=a*b*c>0;return mk(K[7],'ما إشارة ناتج ~'+pr(a)+' × '+pr(b)+' × '+pr(c)+'~ ؟',v?'موجبة':'سالبة',[v?'سالبة':'موجبة','صفر','لا يمكن تحديدها'],'عدد العوامل السالبة: '+[a,b,c].filter(function(x){return x<0}).length+'، والعدد الزوجي منها يعطي ناتجًا موجبًا.')},
+function(){var a=nz(-30,30);return mk(K[7],'ما ناتج ~'+pr(a)+' × 0~ ؟',0,[a,-a,1],'أي عدد مضروب في صفر يساوي صفرًا.')},
+function(){var b=ri(2,20),n=ri(2,9);return mk(K[7],'ينقص مبلغ في حساب شخص '+b+' ريالًا كل يوم. ما التغيّر الكلي في المبلغ بعد '+n+' أيام؟',-b*n,[b*n,-(b+n),b-n],'التغيّر اليومي ~'+s(-b)+'~، فنضربه في عدد الأيام.')},
+function(){var a=ri(2,12);return mk(K[7],'ما ناتج ~'+pr(-a)+' × '+pr(-a)+'~ ؟',a*a,[-a*a,-2*a,2*a],'سالب × سالب = موجب.')},
+function(){var a=nz(-9,9),b=nz(-9,9);return mk(K[7],'أكمل: ~'+pr(a)+' × □ = '+s(a*b)+'~',b,[-b,a+b,a*b],'نقسم الناتج على العدد المعلوم: ~'+s(a*b)+' ÷ '+pr(a)+' = '+s(b)+'~')}];
+GEN[K[8]]=[
+function(){var r=ar(),t=r[2],d=r[1];return mk(K[8],'ما العدد التالي في النمط ~'+LS(t)+'~ ؟',r[0]+4*d,[r[0]+5*d,r[0]+3*d+1,r[0]+4*d+1,r[0]+4*d-1],'الفرق الثابت بين كل حد والذي قبله هو ~'+s(d)+'~')},
+function(){var s0=nz(-3,3),r=pk([2,-2,3,-3]),t=[0,1,2,3].map(function(i){return s0*Math.pow(r,i)}),n=s0*Math.pow(r,4);return mk(K[8],'ما العدد التالي في النمط ~'+LS(t)+'~ ؟',n,[-n,n+r,2*t[3]],'كل حد يساوي السابق مضروبًا في ~'+s(r)+'~')},
+function(){var r=ar(),d=r[1];return mk(K[8],'ما القاعدة التي تصف النمط ~'+LS(r[2])+'~ ؟',d>0?'إضافة '+d:'طرح '+(-d),[d>0?'طرح '+d:'إضافة '+(-d),'الضرب في '+ab(d),'القسمة على '+ab(d)],'الفرق بين كل حدين متتاليين ثابت.')},
+function(){var r=ar(),s0=r[0],d=r[1];return mk(K[8],'أكمل النمط: ~'+s(s0)+', '+s(s0+d)+', □, '+s(s0+3*d)+'~',s0+2*d,[s0+2*d+1,s0+2*d-1,s0+4*d],'الفرق الثابت ~'+s(d)+'~، فالحد المفقود: ~'+s(s0+d)+' + '+pr(d)+' = '+s(s0+2*d)+'~')},
+function(){var r=ar();return mk(K[8],'ما الحد السادس في النمط ~'+LS(r[2])+', ...~ ؟',r[0]+5*r[1],[r[0]+4*r[1],r[0]+6*r[1],r[0]+5*r[1]+1],'نضيف الفرق الثابت ~'+s(r[1])+'~ في كل مرة.')}];
+GEN[K[9]]=[
+function(){var q=nz(-9,9),r=nz(-9,9);return mk(K[9],'ما ناتج ~'+pr(q*r)+' ÷ '+pr(q)+'~ ؟',r,[-r,q,q*r],'متشابهتا الإشارة ناتجهما موجب، ومختلفتاها ناتجهما سالب.')},
+function(){var q=nz(-9,9),r=nz(-9,9),v=r>0;return mk(K[9],'ما إشارة ناتج ~'+pr(q*r)+' ÷ '+pr(q)+'~ ؟',v?'موجبة':'سالبة',[v?'سالبة':'موجبة','صفر','غير معرّف'],'الإشارتان '+(v?'متشابهتان فالناتج موجب':'مختلفتان فالناتج سالب')+'.')},
+function(){var a=nz(-30,30),t=ri(0,2);return t===0?mk(K[9],'ما ناتج ~0 ÷ '+pr(a)+'~ ؟',0,[a,-a,1],'الصفر مقسومًا على أي عدد غير صفري يساوي صفرًا.'):t===1?mk(K[9],'ما ناتج ~'+pr(a)+' ÷ 1~ ؟',a,[-a,0,1],'أي عدد مقسومًا على 1 يساوي نفسه.'):mk(K[9],'ما ناتج ~'+pr(a)+' ÷ (−1)~ ؟',-a,[a,0,1],'القسمة على −1 تعطي العدد المقابل.')},
+function(){var p=ri(2,9)*ri(2,5),n=pk([2,3,4,5].filter(function(x){return p%x===0}));return mk(K[9],'على مجموعة دين مقداره '+p+' ريالًا يتقاسمه '+n+' أشخاص بالتساوي. كم يمثل نصيب كل شخص من الدين؟',-p/n,[p/n,-p*n,p*n],'الدين عدد سالب: ~'+s(-p)+' ÷ '+n+' = '+s(-p/n)+'~')},
+function(){var q=nz(-9,9),r=nz(-9,9);return mk(K[9],'أكمل: ~'+pr(q*r)+' ÷ □ = '+s(r)+'~',q,[-q,r,q*r],'القاسم = المقسوم ÷ الناتج: ~'+s(q*r)+' ÷ '+pr(r)+' = '+s(q)+'~')}];
+var ALL=[],POOL={};
+K.forEach(function(k){var P=BANK.filter(function(q){return q[0]===k}),seen={},t=0;P.forEach(function(q){seen[q[1]]=1});while(P.length<10&&t++<800){var q=pk(GEN[k])();if(!seen[q[1]]){seen[q[1]]=1;P.push(q)}}POOL[k]=P;ALL=ALL.concat(P)});
+var LESSONS=[['الأعداد الصحيحة والقيمة المطلقة','القيمة المطلقة'],['مقارنة الأعداد الصحيحة وترتيبها','المقارنة والترتيب'],['المستوى الإحداثي','المستوى الإحداثي'],['استكشاف جمع الأعداد الصحيحة','استكشاف الجمع'],['جمع الأعداد الصحيحة','الجمع'],['استكشاف طرح الأعداد الصحيحة','استكشاف الطرح'],['طرح الأعداد الصحيحة','الطرح'],['ضرب الأعداد الصحيحة','الضرب'],['استراتيجية حل المسألة: البحث عن نمط','البحث عن نمط'],['قسمة الأعداد الصحيحة','القسمة']];
+function mkTile(i){var L=LESSONS[i],qs=POOL[L[1]],b=document.createElement('button');b.className='tile';b.innerHTML='<span class="n">'+(i+1)+'</span>'+L[0]+'<small>'+qs.length+' أسئلة</small>';b.onclick=function(){start(fresh([GEN[L[1]]],[BANK.filter(function(q){return q[0]===L[1]})],10),'c2:'+L[1])};b.appendChild(mkRes('c2:'+L[1]));return b}
+(function(){var G=[4,6,7,9],g=document.createElement('button'),sub=document.createElement('div'),T=$('tiles'),hd=document.createElement('p');
+hd.className='mute';hd.style.fontWeight='700';hd.textContent='دروس مهمة';grp('مفاهيم الأعداد الصحيحة','📏',[0,1,2]);
+g.className='tile grp';g.setAttribute('aria-expanded','false');
+var lab=function(o){g.innerHTML='<span class="n">±</span>العمليات على الأعداد الصحيحة<small>'+G.length+' دروس '+(o?'▴':'▾')+'</small>'};lab(false);
+sub.className='sub hide';G.forEach(function(i){sub.appendChild(mkTile(i))});
+g.onclick=function(){var o=sub.classList.contains('hide');sub.classList.toggle('hide',!o);g.setAttribute('aria-expanded',o?'true':'false');lab(o)};
+T.appendChild(g);T.appendChild(sub);
+function grp(nm,ic,G){var g=document.createElement('button'),sub=document.createElement('div');g.className='tile grp';g.setAttribute('aria-expanded','false');var lab=function(o){g.innerHTML='<span class="n">'+ic+'</span>'+nm+'<small>'+(G.length===2?'درسان':G.length+' دروس')+' '+(o?'▴':'▾')+'</small>'};lab(false);sub.className='sub hide';G.forEach(function(i){sub.appendChild(mkTile(i))});g.onclick=function(){var o=sub.classList.contains('hide');sub.classList.toggle('hide',!o);g.setAttribute('aria-expanded',o?'true':'false');lab(o)};T.appendChild(g);T.appendChild(sub)}
+grp('استكشافات الأعداد الصحيحة','🔍',[3,5]);T.appendChild(hd);T.appendChild(mkTile(8))})();
+var sp=function(n){return '⁰¹²³⁴⁵⁶⁷⁸⁹'[n]},ps=function(x,y){return Math.min(x,y)+' و '+Math.max(x,y)},fy=function(a,b){return 'y = '+a+'x'+(b?' + '+b:'')};
+function m1(k,q,c,w,e){return mk(k,q,c,w.filter(function(x){return typeof x!=='number'||x>=0}).concat(typeof c==='number'?[c+1,c+2,c+3]:[]),e)}
+var C=['الخطوات الأربع لحل المسألة','القوى والأسس','ترتيب العمليات','التخمين والتحقق','المتغيرات والعبارات الجبرية','المعادلات','الخصائص','المعادلات والدوال'],TT=['الخطوات الأربع لحل المسألة','القوى والأسس','ترتيب العمليات','استراتيجية حل المسألة: التخمين والتحقق','الجبر: المتغيرات والعبارات الجبرية','الجبر: المعادلات','الجبر: الخصائص','الجبر: المعادلات والدوال'],NM=['خاصية الإبدال','خاصية التجميع','الخاصية التوزيعية','المحايد الجمعي','المحايد الضربي','خاصية الضرب في الصفر'],FS=[['ما الخطوة الأولى من خطوات حل المسألة الأربع؟','افهم'],['ما الخطوة الثانية من خطوات حل المسألة الأربع؟','خطط'],['ما الخطوة الثالثة من خطوات حل المسألة الأربع؟','حلّ'],['ما الخطوة الأخيرة من خطوات حل المسألة الأربع؟','تحقّق'],['في أي خطوة نقرأ المسألة ونحدد المعطيات والمطلوب؟','افهم'],['في أي خطوة نختار الاستراتيجية المناسبة للحل؟','خطط'],['في أي خطوة ننفّذ الخطة ونحصل على الإجابة؟','حلّ'],['في أي خطوة نتأكد أن الإجابة منطقية وصحيحة؟','تحقّق']],GEN1=[];
+GEN1[0]=[
+function(){var t=pk(FS);return mk(C[0],t[0],t[1],['افهم','خطط','حلّ','تحقّق'],'خطوات حل المسألة الأربع بالترتيب: افهم، خطط، حلّ، تحقّق.')},
+function(){var a=ri(2,9),p=ri(2,15);return m1(C[0],'اشترى طالب ~'+a+'~ دفاتر سعر الدفتر الواحد ~'+p+'~ ريالًا. كم دفع الطالب؟',a*p,[a+p,a*p+p,a*p-p],'نضرب عدد الدفاتر في سعر الدفتر: ~'+a+' × '+p+' = '+a*p+'~')},
+function(){var h=ri(2,6),v=ri(20,90),d=h*v;return m1(C[0],'قطعت سيارة ~'+d+'~ كيلومترًا في ~'+h+'~ ساعات بسرعة ثابتة. ما سرعتها بالكيلومتر في الساعة؟',v,[d-h,d*h,v+10],'السرعة = المسافة ÷ الزمن: ~'+d+' ÷ '+h+' = '+v+'~')},
+function(){var m=ri(50,200),q=ri(10,49);return m1(C[0],'كان مع سارة ~'+m+'~ ريالًا فأنفقت ~'+q+'~ ريالًا. كم بقي معها؟',m-q,[m+q,q,m-q+10],'نطرح المبلغ المنفق من المبلغ الأصلي: ~'+m+' − '+q+' = '+(m-q)+'~')}];
+GEN1[1]=[
+function(){var b=ri(2,9),n=ri(2,4);return m1(C[1],'ما قيمة ~'+b+sp(n)+'~ ؟',Math.pow(b,n),[b*n,Math.pow(b,n)+b,Math.pow(b,n-1)],'~'+b+sp(n)+' = '+Array(n).fill(b).join(' × ')+' = '+Math.pow(b,n)+'~')},
+function(){var b=ri(2,9),n=ri(2,5);while(n===b)n=ri(2,5);return mk(C[1],'اكتب ~'+Array(n).fill(b).join(' × ')+'~ على صورة قوة.',b+sp(n),[n+sp(b),b+' × '+n,b+sp(n-1),(b+1)+sp(n)],'الأساس هو العدد المكرر ('+b+')، والأس هو عدد مرات التكرار ('+n+').')},
+function(){var b=ri(2,9),n=ri(2,5);return m1(C[1],'في القوة ~'+b+sp(n)+'~ ما الأساس؟',b,[n,b*n,Math.pow(b,n)],'الأساس هو العدد الذي يُضرب في نفسه.')},
+function(){var b=ri(2,9),n=ri(2,5);return m1(C[1],'في القوة ~'+b+sp(n)+'~ ما الأس؟',n,[b,b*n,Math.pow(b,n)],'الأس هو عدد مرات ضرب الأساس في نفسه.')},
+function(){var b=ri(2,6),c=ri(2,6);return m1(C[1],'ما قيمة ~'+b+sp(2)+' + '+c+sp(2)+'~ ؟',b*b+c*c,[(b+c)*(b+c),2*b+2*c,b*b*c*c],'~'+b+sp(2)+' = '+b*b+'~ و ~'+c+sp(2)+' = '+c*c+'~ ثم نجمع.')}];
+GEN1[2]=[
+function(){var a=ri(2,9),b=ri(2,9),c=ri(2,9);return m1(C[2],'ما قيمة ~'+a+' + '+b+' × '+c+'~ ؟',a+b*c,[(a+b)*c,a+b+c,a*b+c],'نضرب أولًا ثم نجمع: ~'+b+' × '+c+' = '+b*c+'~ ثم ~'+a+' + '+b*c+' = '+(a+b*c)+'~')},
+function(){var a=ri(2,9),b=ri(2,9),c=ri(1,a*b-1);return m1(C[2],'ما قيمة ~'+a+' × '+b+' − '+c+'~ ؟',a*b-c,[a*(b-c),a*b+c,a+b-c],'نضرب أولًا ثم نطرح.')},
+function(){var a=ri(2,9),b=ri(2,9),c=ri(2,9);return m1(C[2],'ما قيمة ~('+a+' + '+b+') × '+c+'~ ؟',(a+b)*c,[a+b*c,a+b+c,a*b*c],'نبدأ بما داخل الأقواس: ~'+a+' + '+b+' = '+(a+b)+'~ ثم نضرب.')},
+function(){var c=ri(2,5),d=ri(2,6),b=c*d,a=ri(d,20);return m1(C[2],'ما قيمة ~'+a+' − '+b+' ÷ '+c+'~ ؟',a-d,[a+d,a-d+1,b+c],'نقسم أولًا ثم نطرح: ~'+b+' ÷ '+c+' = '+d+'~ ثم ~'+a+' − '+d+' = '+(a-d)+'~')},
+function(){var a=ri(1,9),b=ri(2,6);return m1(C[2],'ما قيمة ~'+a+' + '+b+sp(2)+'~ ؟',a+b*b,[(a+b)*(a+b),a+2*b,a+b+2],'نحسب القوة أولًا: ~'+b+sp(2)+' = '+b*b+'~ ثم نجمع.')},
+function(){var a=ri(2,6),b=ri(2,6),c=ri(2,6),d=ri(2,6);return m1(C[2],'ما قيمة ~'+a+' × '+b+' + '+c+' × '+d+'~ ؟',a*b+c*d,[(a*b+c)*d,a*(b+c)*d,a*b+c+d],'نجري عمليتي الضرب أولًا ثم نجمع.')}];
+GEN1[3]=[
+function(){var a=ri(2,9),b=a+ri(2,6);return mk(C[3],'عددان مجموعهما ~'+(a+b)+'~ وحاصل ضربهما ~'+a*b+'~. ما العددان؟',ps(a,b),[ps(a+1,b-1),ps(a-1,b+1),ps(a+2,b-2),ps(a,b+1)],'نخمّن ثم نتحقق: ~'+a+' + '+b+' = '+(a+b)+'~ و ~'+a+' × '+b+' = '+a*b+'~')},
+function(){var b=ri(2,12),a=b+ri(2,9);return m1(C[3],'مجموع عددين ~'+(a+b)+'~ وفرقهما ~'+(a-b)+'~. ما العدد الأكبر؟',a,[b,a-b,a+1],'نخمّن ونتحقق: ~'+a+' + '+b+' = '+(a+b)+'~ و ~'+a+' − '+b+' = '+(a-b)+'~')},
+function(){var x=ri(2,15),a=ri(2,9);return m1(C[3],'خمّن وتحقق: أي قيمة للمتغير x تجعل ~x + '+a+' = '+(x+a)+'~ صحيحة؟',x,[x+1,x+2,x+a],'نجرّب: ~'+x+' + '+a+' = '+(x+a)+'~ فالتخمين صحيح.')},
+function(){var t=pk([['في استراتيجية التخمين والتحقق، ماذا نفعل بعد التخمين؟','نتحقق من صحة التخمين',['نكتب الإجابة النهائية فورًا','نحذف المعطيات','نضرب الأعداد']],['إذا لم يكن التخمين صحيحًا فماذا نفعل؟','نعدّل التخمين ونجرّب من جديد',['نتوقف عن الحل','نعتبره صحيحًا','نحذف السؤال']],['ما الخطوة الأولى في التخمين والتحقق؟','نخمّن إجابة معقولة',['نتحقق من الإجابة','نكتب الإجابة النهائية','نحذف السؤال']]]);return mk(C[3],t[0],t[1],t[2],'نخمّن، ثم نتحقق، ثم نعدّل التخمين إن لزم.')}];
+GEN1[4]=[
+function(){var a=ri(2,9),b=ri(1,9),v=ri(1,9);return m1(C[4],'ما قيمة العبارة ~'+a+'x + '+b+'~ عندما ~x = '+v+'~ ؟',a*v+b,[a+v+b,(a+b)*v,a*v-b],'نعوّض: ~'+a+' × '+v+' + '+b+' = '+(a*v+b)+'~')},
+function(){var a=ri(2,9),T=[['مجموع العدد x و ~'+a+'~','x + '+a],['ناتج طرح ~'+a+'~ من العدد x','x − '+a],['حاصل ضرب العدد x في ~'+a+'~',a+'x'],['ناتج قسمة العدد x على ~'+a+'~','x ÷ '+a],['ضعف العدد x مضافًا إليه ~'+a+'~','2x + '+a]],t=pk(T);return mk(C[4],'أي عبارة جبرية تمثل: '+t[0]+' ؟',t[1],T.map(function(z){return z[1]}).concat([a+' − x']),'نحوّل الوصف اللفظي إلى رموز جبرية.')},
+function(){var a=ri(2,9),b=ri(1,9);return m1(C[4],'ما معامل x في العبارة ~'+a+'x + '+b+'~ ؟',a,[b,a+b,1],'المعامل هو العدد المضروب في المتغير.')},
+function(){var a=ri(2,9),b=ri(2,9);return m1(C[4],'ما الحد الثابت في العبارة ~'+a+'x + '+b+'~ ؟',b,[a,a+b,1],'الحد الثابت هو الحد الذي لا يحتوي على متغير.')},
+function(){var a=ri(2,6),b=ri(2,6),v=ri(1,6),w=ri(1,6);return m1(C[4],'ما قيمة ~'+a+'x + '+b+'y~ عندما ~x = '+v+'~ و ~y = '+w+'~ ؟',a*v+b*w,[a+b+v+w,(a+b)*(v+w),a*v+b+w],'نعوّض: ~'+a+' × '+v+' + '+b+' × '+w+' = '+(a*v+b*w)+'~')}];
+GEN1[5]=[
+function(){var a=ri(2,15),x=ri(2,15);return m1(C[5],'حل المعادلة ~x + '+a+' = '+(x+a)+'~',x,[x+a,a,x+1],'نطرح '+a+' من الطرفين: ~x = '+(x+a)+' − '+a+' = '+x+'~')},
+function(){var a=ri(2,15),b=ri(2,15);return m1(C[5],'حل المعادلة ~x − '+a+' = '+b+'~',a+b,[b-a,a*b,b],'نجمع '+a+' إلى الطرفين: ~x = '+b+' + '+a+' = '+(a+b)+'~')},
+function(){var a=ri(2,9),x=ri(2,12);return m1(C[5],'حل المعادلة ~'+a+'x = '+a*x+'~',x,[a*x-a,a*x+a,a],'نقسم الطرفين على '+a+': ~x = '+a*x+' ÷ '+a+' = '+x+'~')},
+function(){var a=ri(2,9),b=ri(2,9);return m1(C[5],'حل المعادلة ~x ÷ '+a+' = '+b+'~',a*b,[a+b,b,a*b+a],'نضرب الطرفين في '+a+': ~x = '+b+' × '+a+' = '+a*b+'~')},
+function(){var a=ri(2,6),b=ri(1,9),x=ri(2,9),c=a*x+b;return m1(C[5],'حل المعادلة ~'+a+'x + '+b+' = '+c+'~',x,[c-b,x+1,Math.floor((c+b)/a)],'نطرح '+b+' من الطرفين: ~'+a+'x = '+(c-b)+'~ ثم نقسم على '+a+': ~x = '+x+'~')}];
+GEN1[6]=[
+function(){var a=ri(2,9),b=ri(2,9),c=ri(2,9),t=pk([[a+' + '+b+' = '+b+' + '+a,NM[0]],[a+' × '+b+' = '+b+' × '+a,NM[0]],['('+a+' + '+b+') + '+c+' = '+a+' + ('+b+' + '+c+')',NM[1]],['('+a+' × '+b+') × '+c+' = '+a+' × ('+b+' × '+c+')',NM[1]],[a+' + 0 = '+a,NM[3]],[a+' × 1 = '+a,NM[4]],[a+' × 0 = 0',NM[5]],[a+' × ('+b+' + '+c+') = '+a+' × '+b+' + '+a+' × '+c,NM[2]]]);return mk(C[6],'أي خاصية توضحها المعادلة: ~'+t[0]+'~ ؟',t[1],NM,'نطابق شكل المعادلة مع الخاصية المناسبة.')},
+function(){var a=ri(2,9),b=ri(2,9);return m1(C[6],'أكمل باستعمال خاصية الإبدال: ~'+a+' + '+b+' = '+b+' + □~',a,[a+b,b,a*b],'خاصية الإبدال: تغيير ترتيب الحدين لا يغيّر الناتج.')},
+function(){var a=ri(2,9),b=ri(2,9),c=ri(2,9);return m1(C[6],'ما ناتج ~'+a+' × ('+b+' + '+c+')~ ؟',a*(b+c),[a*b+c,a+b*c,(a+b)*c],'الخاصية التوزيعية: ~'+a+' × '+b+' + '+a+' × '+c+' = '+a*(b+c)+'~')},
+function(){var a=ri(2,9);return m1(C[6],'استعمل الخاصية التوزيعية لحساب ~'+a+' × 99~ ذهنيًا.',a*99,[a*100,a*99+a,a*98],'~'+a+' × 99 = '+a+' × 100 − '+a+' = '+a*99+'~')},
+function(){var a=ri(2,9),b=ri(2,9),c=ri(2,9);while(c===b)c=ri(2,9);return mk(C[6],'أكمل: ~'+a+' × ('+b+' + '+c+') = '+a+' × '+b+' + □~',a+' × '+c,[a+' + '+c,b+' × '+c,a+' × '+(b+c),(a+b)+' × '+c],'الخاصية التوزيعية: نوزّع الضرب على كل حد داخل القوسين.')}];
+GEN1[7]=[
+function(){var a=ri(2,6),b=ri(0,6),v=ri(1,9);return m1(C[7],'قاعدة دالة هي ~'+fy(a,b)+'~ . ما قيمة y عندما ~x = '+v+'~ ؟',a*v+b,[a+v+b,(a+b)*v,a*v+b+a],'نعوّض عن x بالقيمة '+v+' في القاعدة.')},
+function(){var a=ri(3,6),b=ri(0,5),Y=[1,2,3].map(function(x){return a*x+b});return mk(C[7],'مدخلات دالة ~1, 2, 3~ ومخرجاتها ~'+Y.join(', ')+'~ . ما قاعدة الدالة؟',fy(a,b),[fy(a+1,b),fy(a,b+1),fy(a-1,b),fy(a,b+2)],'نجرّب القاعدة على المدخلات ونتحقق من المخرجات.')},
+function(){var a=ri(2,6),b=ri(0,6),x=ri(2,9);return m1(C[7],'في الدالة ~'+fy(a,b)+'~ ما قيمة x عندما ~y = '+(a*x+b)+'~ ؟',x,[a*x+b,x+1,x+a],'نطرح الحد الثابت ثم نقسم على المعامل.')},
+function(){var a=ri(2,6),b=ri(0,6),v=ri(1,8),Y=a*v+b,P=function(x,y){return '('+x+', '+y+')'};return mk(C[7],'أي زوج مرتب يحقق الدالة ~'+fy(a,b)+'~ ؟',P(v,Y),[P(v,Y+1),P(v+1,Y),P(v,Y+a)],'نعوّض x ونتحقق أن y تساوي '+Y+'.')},
+function(){var a=ri(2,9),v=ri(1,9);return m1(C[7],'ما مخرج الدالة ~y = x × '+a+'~ عند المدخل ~'+v+'~ ؟',a*v,[a+v,a*v+a,v],'نضرب المدخل في '+a+'.')}];
+var POOL1=[];GEN1.forEach(function(g,i){var P=[],seen={},t=0;while(P.length<10&&t++<800){var q=pk(g)();if(!seen[q[1]]){seen[q[1]]=1;P.push(q)}}POOL1[i]=P});
+(function(){var T=$('tiles');
+function mkT(i){var b=document.createElement('button');b.className='tile';b.innerHTML='<span class="n">'+(i+1)+'</span>'+TT[i]+'<small>'+POOL1[i].length+' أسئلة</small>';b.onclick=function(){start(fresh([GEN1[i]],[],10),'c1:'+i)};b.appendChild(mkRes('c1:'+i));return b}
+function mkG(P,nm,ic,arr){var g=document.createElement('button'),sb=document.createElement('div');g.className='tile grp';g.setAttribute('aria-expanded','false');var lab=function(o){g.innerHTML='<span class="n">'+ic+'</span>'+nm+'<small>'+(o?'▴':'▾')+'</small>'};lab(false);sb.className='sub hide';arr.forEach(function(b){sb.appendChild(b)});g.onclick=function(){var o=sb.classList.contains('hide');sb.classList.toggle('hide',!o);g.setAttribute('aria-expanded',o?'true':'false');lab(o)};P.appendChild(g);P.appendChild(sb)}
+var all=document.createElement('button');all.className='tile';all.innerHTML='<span class="n">★</span>اختبار شامل للفصل الأول<small>20 سؤالًا</small>';all.onclick=function(){start(mix(POOL1,20))};
+var W=document.createElement('div');W.style.cssText='display:grid;gap:8px';mkG(W,'الجبر','🧮',[4,5,6,7].map(function(i){return mkT(i)}));
+[mkT(0),mkT(1),mkT(2),mkT(3),W].forEach(function(b){$('tiles1').appendChild(b)})})();
+var curCh=1;function openCh(c){curCh=c;refreshRes();show('start');$('tiles').classList.toggle('hide',c!==2);$('tiles1').classList.toggle('hide',c!==1);$('chTitle').textContent=c===1?'الفصل الأول':'الفصل الثاني: الأعداد الصحيحة';window.scrollTo(0,0)}
+$('goCh1').onclick=function(){openCh(1)};$('goCh2').onclick=function(){openCh(2)};$('back').onclick=function(){show('pick');window.scrollTo(0,0)};var SET={sound:1,anim:1,big:0,theme:'auto'};
+function saveS(){try{localStorage.setItem('mq_set',JSON.stringify(SET))}catch(e){}}
+function applyS(){SOUND=!!SET.sound;var r=document.documentElement;if(r&&r.setAttribute){r.setAttribute('data-anim',SET.anim?'1':'0');r.setAttribute('data-big',SET.big?'1':'0');if(SET.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',SET.theme)}
+$('swSound').textContent=SET.sound?'مفعّل':'متوقف';$('swAnim').textContent=SET.anim?'مفعّلة':'متوقفة';$('swFont').textContent=SET.big?'كبير':'عادي';$('swTheme').textContent={auto:'تلقائي',light:'فاتح',dark:'داكن'}[SET.theme]}
+try{var s0=JSON.parse(localStorage.getItem('mq_set')||'{}');for(var k0 in s0)SET[k0]=s0[k0]}catch(e){}
+applyS();
+$('goSet').onclick=function(){show('settings')};$('setBack').onclick=function(){show('home')};$('pickBack').onclick=function(){show('home');window.scrollTo(0,0)};
+$('swSound').onclick=function(){SET.sound=SET.sound?0:1;saveS();applyS();if(SET.sound)snd('click')};
+$('swAnim').onclick=function(){SET.anim=SET.anim?0:1;saveS();applyS()};
+$('swFont').onclick=function(){SET.big=SET.big?0:1;saveS();applyS()};
+$('swTheme').onclick=function(){SET.theme={auto:'light',light:'dark',dark:'auto'}[SET.theme];saveS();applyS()};
+var clr=0;$('swClear').onclick=function(){var b=this;if(!clr){clr=1;b.textContent='اضغط للتأكيد';setTimeout(function(){clr=0;b.textContent='مسح'},3000);return}clr=0;MEM={};try{localStorage.removeItem('mq_res')}catch(e){}refreshRes();b.textContent='تم المسح'};
+$('homeStart').onclick=function(){var b=this;if(!SET.anim){show('pick');return}b.classList.add('pop');setTimeout(function(){b.classList.remove('pop');show('pick')},260)};
+$('compBtn').onclick=function(){start(curCh===1?fresh(GEN1,[],20):fresh(K.map(function(k){return GEN[k]}),K.map(function(k){return BANK.filter(function(q){return q[0]===k})}),20),'comp'+curCh)};$('next').onclick=next;$('again').onclick=function(){show('start');window.scrollTo(0,0)};$('retry').onclick=function(){start(shuffle(wrong.map(function(w){return w.q})))};
+</script>
+</body>
+</html>
